@@ -6,8 +6,8 @@ function seed(){const o=[],now=Date.now();for(let i=0;i<40;i++){const a=ACTORS[i
 let DB,USER,MODE='live',EVENTS=[],TIMER,VIEW='feed',BM=new Set();
 function odb(){return new Promise(r=>{const rq=indexedDB.open('kwtwatch',1);rq.onupgradeneeded=e=>{const d=e.target.result;d.createObjectStore('users',{keyPath:'u'});d.createObjectStore('bm',{keyPath:'id'})};rq.onsuccess=e=>r(e.target.result)})}
 async function hash(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-async function createAcct(){const u=U.value,p=P.value;if(!u||!p)return err('required');const h=await hash(p);const tx=DB.transaction('users','readwrite');tx.objectStore('users').add({u,h}).onsuccess=()=>{USER=u;start('live')};tx.objectStore('users').add=tx.objectStore('users').add}
-async function signIn(){const u=U.value,p=P.value,h=await hash(p);DB.transaction('users').objectStore('users').get(u).onsuccess=e=>{if(e.target.result&&e.target.result.h===h){USER=u;start('live')}else err('invalid')}}
+async function createAcct(){const u=U.value,p=P.value;if(!u||!p)return err('username+password required');if(!DB)return err('db not ready');const h=await hash(p);const tx=DB.transaction('users','readwrite'),st=tx.objectStore('users');const rq=st.add({u,h});rq.onsuccess=()=>{err('');USER=u;start('live')};rq.onerror=()=>err('user exists — try Sign In')}
+async function signIn(){const u=U.value,p=P.value;if(!u||!p)return err('username+password required');if(!DB)return err('db not ready');const h=await hash(p);DB.transaction('users').objectStore('users').get(u).onsuccess=e=>{if(!e.target.result)return err('no such user — Create Account first');if(e.target.result.h===h){err('');USER=u;start('live')}else err('wrong password')}}
 function demo(){USER='demo';start('demo')}
 function err(m){aerr.textContent=m}
 function start(m){MODE=m;auth.classList.add('hidden');app.classList.remove('hidden');mode.textContent=m.toUpperCase();dot.className='dot'+(m==='demo'?' demo':'');loadBM();refresh();TIMER=setInterval(refresh,60000);bindNav()}
@@ -37,3 +37,5 @@ document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"||e.target.
 function extractIOCs(){const rx={ip:/\b(?:\d{1,3}\.){3}\d{1,3}\b/g,dom:/\b([a-z0-9-]+\.){1,3}[a-z]{2,}\b/gi,sha:/\b[a-f0-9]{64}\b/gi,cve:/CVE-\d{4}-\d{4,7}/g};const o={ip:new Set(),dom:new Set(),sha:new Set(),cve:new Set()};EVENTS.forEach(e=>{const t=(e.title||"")+" "+(e.desc||"");for(const k in rx)(t.match(rx[k])||[]).forEach(x=>o[k].add(x))});return o}
 
 odb().then(d=>{DB=d})
+
+(function(){const c=document.getElementById("mx");if(!c)return;const x=c.getContext("2d");function r(){c.width=innerWidth;c.height=innerHeight}r();addEventListener("resize",r);const ch="01アイウエオカキクケコサシスセソ</>[]{}#KWTWATCH".split("");const cols=Math.floor(innerWidth/14),y=Array(cols).fill(1);setInterval(()=>{x.fillStyle="rgba(10,14,20,.08)";x.fillRect(0,0,c.width,c.height);x.fillStyle="#00d4aa";x.font="14px monospace";for(let i=0;i<cols;i++){const t=ch[Math.floor(Math.random()*ch.length)];x.fillText(t,i*14,y[i]*14);if(y[i]*14>c.height&&Math.random()>.975)y[i]=0;y[i]++}},55)})();
