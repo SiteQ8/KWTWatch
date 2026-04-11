@@ -50,11 +50,5 @@ ensureDB()
 
 setInterval(()=>{const c=document.getElementById('clk');if(c)c.textContent=new Date().toISOString().replace('T',' ').slice(0,19)+' UTC'},1000);
 function _dbg(m){const d=document.getElementById('dbg');if(d)d.textContent='▸ '+m;console.log('[kwt]',m)}
-window.addEventListener('DOMContentLoaded',async()=>{
-  try{await ensureDB();_dbg('db ready · click to auth')}catch(e){_dbg('db error: '+e.message)}
-  const b1=document.getElementById('bSignIn'),b2=document.getElementById('bCreate'),b3=document.getElementById('bDemo');
-  if(b1)b1.addEventListener('click',ev=>{ev.preventDefault();_dbg('sign in clicked');signIn().catch(e=>_dbg('err: '+e.message))});
-  if(b2)b2.addEventListener('click',ev=>{ev.preventDefault();_dbg('create clicked');createAcct().catch(e=>_dbg('err: '+e.message))});
-  if(b3)b3.addEventListener('click',ev=>{ev.preventDefault();_dbg('demo clicked');demo()});
-  const pw=document.getElementById('p');if(pw)pw.addEventListener('keydown',e=>{if(e.key==='Enter')signIn()});
-});
+
+ensureDB().then(()=>{const d=document.getElementById('dbg');if(d){d.textContent='▸ ready · click to auth';d.style.color='#26de81'}}).catch(e=>{const d=document.getElementById('dbg');if(d)d.textContent='▸ db error: '+e.message});
