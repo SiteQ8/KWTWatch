@@ -49,3 +49,12 @@ ensureDB()
 (function(){const c=document.getElementById("mx");if(!c)return;const x=c.getContext("2d");function r(){c.width=innerWidth;c.height=innerHeight}r();addEventListener("resize",r);const ch="01アイウエオカキクケコサシスセソ</>[]{}#KWTWATCH".split("");const cols=Math.floor(innerWidth/14),y=Array(cols).fill(1);setInterval(()=>{x.fillStyle="rgba(10,14,20,.08)";x.fillRect(0,0,c.width,c.height);x.fillStyle="#00d4aa";x.font="14px monospace";for(let i=0;i<cols;i++){const t=ch[Math.floor(Math.random()*ch.length)];x.fillText(t,i*14,y[i]*14);if(y[i]*14>c.height&&Math.random()>.975)y[i]=0;y[i]++}},55)})();
 
 setInterval(()=>{const c=document.getElementById('clk');if(c)c.textContent=new Date().toISOString().replace('T',' ').slice(0,19)+' UTC'},1000);
+function _dbg(m){const d=document.getElementById('dbg');if(d)d.textContent='▸ '+m;console.log('[kwt]',m)}
+window.addEventListener('DOMContentLoaded',async()=>{
+  try{await ensureDB();_dbg('db ready · click to auth')}catch(e){_dbg('db error: '+e.message)}
+  const b1=document.getElementById('bSignIn'),b2=document.getElementById('bCreate'),b3=document.getElementById('bDemo');
+  if(b1)b1.addEventListener('click',ev=>{ev.preventDefault();_dbg('sign in clicked');signIn().catch(e=>_dbg('err: '+e.message))});
+  if(b2)b2.addEventListener('click',ev=>{ev.preventDefault();_dbg('create clicked');createAcct().catch(e=>_dbg('err: '+e.message))});
+  if(b3)b3.addEventListener('click',ev=>{ev.preventDefault();_dbg('demo clicked');demo()});
+  const pw=document.getElementById('p');if(pw)pw.addEventListener('keydown',e=>{if(e.key==='Enter')signIn()});
+});
