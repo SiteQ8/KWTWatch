@@ -47,3 +47,5 @@ function extractIOCs(){const rx={ip:/\b(?:\d{1,3}\.){3}\d{1,3}\b/g,dom:/\b([a-z0
 ensureDB()
 
 (function(){const c=document.getElementById("mx");if(!c)return;const x=c.getContext("2d");function r(){c.width=innerWidth;c.height=innerHeight}r();addEventListener("resize",r);const ch="01アイウエオカキクケコサシスセソ</>[]{}#KWTWATCH".split("");const cols=Math.floor(innerWidth/14),y=Array(cols).fill(1);setInterval(()=>{x.fillStyle="rgba(10,14,20,.08)";x.fillRect(0,0,c.width,c.height);x.fillStyle="#00d4aa";x.font="14px monospace";for(let i=0;i<cols;i++){const t=ch[Math.floor(Math.random()*ch.length)];x.fillText(t,i*14,y[i]*14);if(y[i]*14>c.height&&Math.random()>.975)y[i]=0;y[i]++}},55)})();
+
+setInterval(()=>{const c=document.getElementById('clk');if(c)c.textContent=new Date().toISOString().replace('T',' ').slice(0,19)+' UTC'},1000);
