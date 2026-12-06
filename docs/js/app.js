@@ -1,5 +1,5 @@
 
-const GULF=['kuwait','saudi','uae','qatar','bahrain','oman','emirates','gulf','gcc'],BRANDS=['nbk','kfh','aramco','adnoc','emirates','etisalat','stc','zain','ooredoo','qnb','mashreq','fab'];
+const GULF=['kuwait','saudi','uae','qatar','bahrain','oman','emirates','gulf','gcc'],BRANDS=['demobank-a','demobank-b','aramco','adnoc','emirates','etisalat','stc','demotel-a','ooredoo','qnb','mashreq','fab'];
 
 const SEED_SECTORS=['Banking','Energy','Government','Telecom','Aviation','Healthcare'],SEED_COUNTRIES=['Kuwait','Saudi Arabia','UAE','Qatar','Bahrain','Oman'];
 function seed(){const o=[],now=Date.now();for(let i=0;i<40;i++){const a=ACTORS[i%ACTORS.length],s=SEED_SECTORS[i%6],c=SEED_COUNTRIES[i%6];o.push({id:'s'+i,ts:now-i*3600*1000*2,title:`${a.n} claims ${c} ${s.toLowerCase()} victim`,desc:`${a.n} (${a.t}) listed a ${c}-based ${s} organization on leak site. Sector: ${s}.`,src:'seed',actor:a.n,sector:s,country:c,gulf:true})}return o}
@@ -12,7 +12,7 @@ async function createAcct(){const u=document.getElementById('u').value.trim(),pw
 async function signIn(){const u=document.getElementById('u').value.trim(),pw=document.getElementById('p').value;if(!u||!pw){toast('username and password required','err');return}if(!await ensureDB())return;const h=await hash(pw);const rq=DB.transaction('users').objectStore('users').get(u);rq.onsuccess=e=>{if(!e.target.result){toast('✗ no account "'+u+'" — use Create Account','err');return}if(e.target.result.h!==h){toast('✗ wrong password for "'+u+'"','err');return}toast('✓ welcome back, '+u,'ok');USER=u;setTimeout(()=>start('live'),600)};rq.onerror=()=>toast('✗ lookup failed','err')}
 function demo(){toast('✓ demo mode — 40 seeded Gulf events','ok');USER='demo';setTimeout(()=>start('demo'),400)}
 function err(m){aerr.textContent=m}
-function start(m){MODE=m;const _a=document.getElementById('auth'),_p=document.getElementById('app');_a.style.display='none';_a.classList.remove('hidden');_p.style.display='block';_p.classList.remove('hidden');mode.textContent=m.toUpperCase();dot.className='dot'+(m==='demo'?' demo':'');loadBM();refresh();TIMER=setInterval(refresh,60000);bindNav()}
+function start(m){MODE=m;const _a=document.getElementById('auth'),_p=document.getElementById('app');_a.style.display='none';_a.classList.remove('hidden');_p.style.display='block';_p.classList.remove('hidden');mode.textContent=m.toUpperCase();dot.className='dot'+(m==='demo'?' demo':'');const _n=document.getElementById('demonote');if(_n)_n.style.display=m==='demo'?'block':'none';loadBM();refresh();TIMER=setInterval(refresh,60000);bindNav()}
 function logout(){clearInterval(TIMER);USER=null;document.getElementById('app').style.display='none';document.getElementById('auth').style.display='flex'}
 function loadBM(){DB.transaction('bm').objectStore('bm').getAll().onsuccess=e=>{BM=new Set(e.target.result.map(x=>x.id))}}
 function isGulf(t){t=(t||'').toLowerCase();return GULF.some(g=>t.includes(g))||BRANDS.some(b=>t.includes(b))}

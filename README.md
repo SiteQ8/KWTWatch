@@ -24,6 +24,10 @@ Live cyber threat intelligence dashboard focused on the GCC region (Kuwait, Saud
 - **LIVE**: real API calls to ransomware.live and OTX
 - **DEMO**: seeded with 40 realistic recent Gulf events + full actor DB
 
+## Demo data
+
+DEMO mode shows hardcoded sample events only; LIVE mode pulls real data from ransomware.live and OTX. Demo data: the results shown here are hardcoded samples that only show how the tool works. Every brand, domain and organisation in them is fictional.
+
 ## Stack
 
 Pure HTML/CSS/JS, no build step. IndexedDB for auth, bookmarks, settings. Deploys as a static site via GitHub Pages (`/docs`).
