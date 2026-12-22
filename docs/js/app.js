@@ -51,6 +51,7 @@ const F_TIME = fmt({ hour: '2-digit', minute: '2-digit' });
 const F_DAY = fmt({ day: 'numeric', month: 'short' });
 const F_LONG = fmt({ day: 'numeric', month: 'long' });
 const F_FULL = fmt({ day: 'numeric', month: 'long', year: 'numeric' });
+const F_LIST = new Intl.ListFormat('en-GB', { type: 'conjunction' });
 const stamp = ts => (ts ? `${F_DAY.format(ts)}, ${F_TIME.format(ts)}` : 'no date');
 const many = (n, one, more) => `${n} ${n === 1 ? one : more}`;
 
@@ -282,9 +283,10 @@ const VIEWS = {
     const sorted = [...rows].sort((a, b) => gulf(b[1]) - gulf(a[1]) || b[1].all - a[1].all || a[0].localeCompare(b[0]));
     const cell = n => el('td', null, n ? String(n) : '');
     return [part(null, head('Claims by sector and country'), el('p', { class: 'note' }, 'An empty cell means that the list has no such claim.'),
-      el('div', { class: 'scroll', tabindex: '0', role: 'region', 'aria-label': 'Claims by sector and country' }, el('table', { class: 'grid' },
-        el('thead', null, el('tr', null, el('th', { scope: 'col' }, 'Sector'), GULF.map(g => el('th', { scope: 'col' }, g.name)), el('th', { scope: 'col' }, 'Elsewhere'), el('th', { scope: 'col' }, 'All'))),
-        el('tbody', null, sorted.map(([s, r]) => el('tr', null, el('th', { scope: 'row' }, s), GULF.map(g => cell(r[g.code])), cell(r.rest), cell(r.all))))))) ];
+      el('div', { class: 'scroll', tabindex: '0', role: 'region', 'aria-label': 'Claims by sector and country' }, el('table', { class: 'grid matrix' },
+        el('thead', null, el('tr', null, el('th', { scope: 'col' }, 'Sector'), GULF.map(g => el('th', { scope: 'col', 'aria-label': g.name }, el('span', { class: 'long' }, g.name), el('span', { class: 'short' }, g.code))), el('th', { class: 'rest', scope: 'col' }, 'Elsewhere'), el('th', { scope: 'col' }, 'All'))),
+        el('tbody', null, sorted.map(([s, r]) => el('tr', null, el('th', { scope: 'row' }, s), GULF.map(g => cell(r[g.code])), cell(r.rest), cell(r.all)))))),
+      el('p', { class: 'note codes', 'aria-hidden': 'true' }, `${GULF.map(g => `${g.code} ${g.name}`).join(', ')}.`))];
   },
 
   days() {
@@ -338,7 +340,7 @@ const VIEWS = {
   techniques() {
     return [part(null, head('Techniques of these groups', TECHNIQUES.length),
       el('p', { class: 'note' }, 'A few techniques of each group in the directory, with their numbers in MITRE ATT&CK version 20. A technique that serves several tactics stands under the first of them. A place to start a hunt, not a full profile.'),
-      el('div', { class: 'scroll', tabindex: '0', role: 'region', 'aria-label': 'Techniques' }, el('table', null,
+      el('div', { class: 'scroll', tabindex: '0', role: 'region', 'aria-label': 'Techniques' }, el('table', { class: 'techs' },
         el('thead', null, el('tr', null, el('th', { scope: 'col' }, 'Tactic'), el('th', { scope: 'col' }, 'Technique'), el('th', { scope: 'col' }, 'Groups'))),
         el('tbody', null, TECHNIQUES.map(([tactic, id, name], i) => {
           const by = GROUPS.filter(g => g.uses.includes(id)).map(g => g.name), first = !i || TECHNIQUES[i - 1][0] !== tactic;
@@ -356,7 +358,7 @@ const VIEWS = {
     if (cves === 'failed') return [part(null, head(title), about, empty('The database did not answer.', el('button', { type: 'button', class: 'btn', onclick: ask }, 'Try again')))];
     return [part(null, head(title, cves.length), about, cves.length ? el('ul', { class: 'cves' }, cves.map(c => el('li', null,
       el('h3', null, link(c.id, `https://nvd.nist.gov/vuln/detail/${encodeURIComponent(c.id)}`), el('span', null, `score ${c.score}`)),
-      el('p', null, `${c.ts ? `Published on ${F_LONG.format(c.ts)}.` : ''}${c.makers.length ? ` Names ${c.makers.join(' and ')}.` : ''}`),
+      el('p', null, `${c.ts ? `Published on ${F_LONG.format(c.ts)}.` : ''}${c.makers.length ? ` Names ${F_LIST.format(c.makers)}.` : ''}`),
       el('p', null, c.text)))) : empty('None of the 50 has a score of 7 or higher.'))];
   },
 

@@ -115,7 +115,7 @@ const GROUPS = [
     uses: ['T1190', 'T1505', 'T1486'], listed: 'G1009',
   },
   {
-    name: 'Molerats', aliases: ['Gaza Cybergang', 'TA402'], kind: 'Espionage', from: 'an Arabic speaking group', gulf: true,
+    name: 'Molerats', aliases: ['Gaza Cybergang', 'TA402'], kind: 'Espionage', from: 'an Arabic-speaking group', gulf: true,
     known: 'The UAE, Egypt and Yemen were the main countries it worked in, and the IT and incident response staff of government bodies its first targets.',
     sources: [
       ['Kaspersky', '28 September 2015', 'Government IT and incident response staff targeted', 'https://www.kaspersky.com/about/press-releases/kaspersky-lab-warning-government-it-and-incident-response-staff-targeted-by-cyberattacks-in-middle-east-north-africa'],
