@@ -9,13 +9,13 @@
 
 # KWTWatch
 
-Ransomware groups name their victims on sites of their own. KWTWatch is a page that reads those claims from [ransomware.live](https://www.ransomware.live), puts the ones about the Gulf first, and keeps a directory of 28 groups with what public reports say about each one.
+Ransomware groups name their victims on sites of their own. KWTWatch is a page that reads those claims from [ransomware.live](https://www.ransomware.live), puts the ones about the Gulf first, and keeps a directory of 28 groups with what public reports say about each one and a link to every report.
 
 **[Open the page](https://siteq8.github.io/KWTWatch/)**
 
-![The claims about the Gulf, in the made up sample](docs/about/shot-en.webp)
+![The claims about the Gulf, in the made-up sample](docs/about/shot-en.webp)
 
-It opens with a made up sample, in which every group and organisation is invented. Choose **Live** and your browser asks ransomware.live for its latest claims, then again every five minutes.
+It opens with a made-up sample, in which every group and organisation is invented. Choose **Live** and your browser asks ransomware.live for its latest claims, then again every half hour.
 
 There is nothing to install and no account. To run your own copy:
 
@@ -34,8 +34,8 @@ python3 -m http.server 8000 --directory docs
 | Sectors | The claims by sector and by each of the six Gulf states |
 | 30 days | How many claims came on each day, the Gulf beside the rest |
 | Indicators | IP addresses, domains, SHA-256 hashes and CVE numbers found in the texts of the claims |
-| Groups | 17 groups that public reports have named in the Gulf, then 11 other names |
-| Techniques | 19 techniques of MITRE ATT&CK and the groups that use them |
+| Groups | 22 groups that public reports have named in the Gulf, then 6 other names, each with its reports |
+| Techniques | 19 techniques of MITRE ATT&CK version 20 and the groups that use them |
 | Vulnerabilities | Of 50 entries that the NVD published in the last seven days, the ones scored 7 or higher |
 | Saved | The claims you kept |
 
@@ -47,33 +47,41 @@ A claim is about the Gulf when its country is Kuwait, Saudi Arabia, the UAE, Qat
 
 ## The directory of groups
 
-The groups are in [`docs/js/actors.js`](docs/js/actors.js). Each entry has the other names of the group, one statement, the report it comes from with its date, and a few techniques:
+The groups are in [`docs/js/actors.js`](docs/js/actors.js). Each entry has the other names of the group, what is published about it, the reports it was read from, and a few techniques with the page that lists them:
 
 ```js
 {
-  name: 'MuddyWater', aliases: ['Static Kitten', 'Mercury', 'Mango Sandstorm'], kind: 'Espionage', from: 'Iran', gulf: true,
+  name: 'MuddyWater', aliases: ['Static Kitten', 'Seedworm', 'Mercury', 'Mango Sandstorm'], kind: 'Espionage', from: 'Iran', gulf: true,
   known: 'Government agencies in Kuwait and the UAE.',
-  source: 'Anomali, February 2021', uses: ['T1566', 'T1059', 'T1105'],
+  sources: [
+    ['Anomali', '10 February 2021', 'Static Kitten attacking Kuwait, UAE', 'https://www.anomali.com/press/irans-static-kitten-cyberespionage-group-actively-attacking-kuwait-uae'],
+  ],
+  uses: ['T1566', 'T1059', 'T1105'], listed: 'G0069',
 },
 ```
 
-`gulf` is true only when the report itself is about the Gulf, and `from` is the attribution of that report. A statement without a source does not go in.
+A source is the publisher, the date, the title and the link. `gulf` is true when one of the sources names a target, a victim or a claim in the six Gulf states, and `from` is the attribution of those sources. `listed` is the page that gives the techniques: the number of the group in ATT&CK, or the name and link of an advisory.
+
+The directory was last checked against its sources on 22 December 2026. A statement without a source does not go in, and neither does the name of a private victim.
 
 ## Where the data come from
 
 | Source | What it gives | When it is asked |
 |---|---|---|
-| ransomware.live, `api.ransomware.live` | The latest claims | In live mode, every five minutes |
+| ransomware.live, `api.ransomware.live/v2` | The latest claims | In live mode, every half hour |
 | National Vulnerability Database, `services.nvd.nist.gov` | New CVE entries | When you open Vulnerabilities in live mode, or when you press the button there |
 
 Your browser asks both of them directly, so they see its address. Nothing you type is sent to either.
+
+The free service of ransomware.live is for personal and non-commercial use. Its [terms](https://ransomware.live/t&c) ask that it is named with a link wherever its data is shown. It renews its list every 30 minutes, so the page does not ask more often. This product uses the NVD API but is not endorsed or certified by the NVD.
 
 ## Limits
 
 - A claim is what the criminals say. It can be false, old or about another company with the same name, so confirm it before you name a victim.
 - ransomware.live gives its latest claims only, so in live mode the first days of the 30 are empty.
 - The indicators are picked out by pattern. A domain in a claim is often the victim's own.
-- The directory gives one or two reports for each group. It is a way in, not a full profile.
+- The directory gives a few reports for each group. It is a way in, not a full profile, and a group in the second list may well be active in the Gulf.
+- Attribution, counts and shares are those of the reports. Two of them count Arab countries, or Iran and Iraq, together with the Gulf, and the line says so.
 - What you save and the names you watch are kept in the browser, and anyone who uses the same browser can read them.
 
 ## Keys
@@ -87,10 +95,10 @@ Your browser asks both of them directly, so they see its address. Nothing you ty
 
 KWTWatch is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When a new report names a group in the Gulf, its line in the directory changes together with the source, and the examples in the chapter are checked against the new line. It adds:
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). Every line in the directory of groups carries its source and date. A new report about a group active in the Gulf changes the line, and with it what the chapter says about that group. It adds:
 
-- A directory of 28 groups, with a source and a date for every statement (chapter 2, Threat Actors and Landmark Incidents)
-- What a claim on a leak site proves, and what it does not (chapter 19, Security Operations, Threat Intelligence and Incident Response)
+- A directory of 28 groups, with a source, a date and a link for every statement (chapter 2, Threat Actors and Landmark Incidents)
+- How to read a claim on a leak site before anyone has confirmed it (chapter 19, Security Operations, Threat Intelligence and Incident Response)
 - An exercise in which the student writes the morning briefing from the claims of the last 24 hours (chapter 19, Security Operations, Threat Intelligence and Incident Response)
 
 The [About page](https://siteq8.github.io/KWTWatch/about/) shows where each of these lands in the book.
@@ -103,16 +111,16 @@ The [About page](https://siteq8.github.io/KWTWatch/about/) shows where each of t
 
 <a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-صفحة تقرأ ما تعلنه عصابات الفدية عن ضحاياها وتضع ما يخص الخليج العربي في أعلاها، ومعها دليل بالمجموعات وما قالته التقارير المنشورة عن كل منها.
+صفحة تقرأ ما تعلنه عصابات الفدية عن ضحاياها وتضع ما يخص الخليج العربي في أعلاها، وفيها دليل بالمجموعات وما قالته التقارير المنشورة عن كل منها.
 
 أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
 
 تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-حين يصدر تقرير جديد عن مجموعة نشطت في الخليج العربي يتغير سطرها في الدليل ومعه المصدر، ثم تراجع أمثلة الفصل على السطر الجديد.
+لكل سطر في دليل المجموعات مصدره وتاريخه، فإذا نشر تقرير جديد عن مجموعة نشطت في الخليج العربي تغير السطر وتغير ما يقوله الفصل عنها.
 
-- دليل يضم 28 مجموعة ولكل معلومة فيه مصدر وتاريخ (الفصل 2، التهديدات والمهاجمون)
-- ما يثبته ادعاء عصابة الفدية على موقعها وما لا يثبته (الفصل 14، مراقبة الأمن والعمليات الأمنية)
+- دليل يضم 28 مجموعة ولكل معلومة فيه مصدر وتاريخ ورابط إلى التقرير (الفصل 2، التهديدات والمهاجمون)
+- كيف يقرأ ادعاء عصابة الفدية على موقعها قبل أن يؤكده أحد (الفصل 14، مراقبة الأمن والعمليات الأمنية)
 - تمرين يكتب فيه الطالب موجز الصباح من ادعاءات آخر 24 ساعة (الفصل 14، مراقبة الأمن والعمليات الأمنية)
 
 في [صفحة عن الأداة](https://siteq8.github.io/KWTWatch/about/ar/) موضع كل إضافة من فصول الكتاب.

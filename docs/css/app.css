@@ -120,7 +120,9 @@ tbody th { font-weight: 600; }
 .grid td, .grid thead th:not(:first-child) { text-align: end; font-variant-numeric: tabular-nums; }
 
 .sub { display: block; color: var(--soft); font-size: .9375rem; font-weight: 400; }
-.groups { table-layout: fixed; }
+.sub a { color: inherit; text-decoration-color: var(--edge); }
+.sub a:hover { color: var(--ink); }
+.groups { table-layout: fixed; text-wrap: pretty; }
 .groups .c-name { width: 23%; }
 .groups .c-kind { width: 19%; }
 .groups .c-uses { width: 17%; }

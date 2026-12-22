@@ -3,7 +3,7 @@
 
 const HOUR = 36e5;
 const DAY = 24 * HOUR;
-const EVERY = 5 * 60 * 1000;
+const EVERY = 30 * 60 * 1000;
 
 const GULF = [
   { code: 'KW', name: 'Kuwait', word: /\bkuwaiti?\b/i },
@@ -16,8 +16,8 @@ const GULF = [
 const REGION = /\b(gcc|arabian gulf|gulf cooperation council|gulf (states|countries|region))\b/i;
 const CODES = new Set(GULF.map(c => c.code));
 
-// The first address is version 2 of the service, the second the one before it. Both hold the same list under other field names.
-const LIVE = ['https://api.ransomware.live/v2/recentvictims', 'https://api.ransomware.live/recentvictims'];
+// Version 2 of the free service, https://www.ransomware.live/apidocs. It renews its list every 30 minutes and takes one request a minute.
+const LIVE = 'https://api.ransomware.live/v2/recentvictims';
 
 const $ = s => document.querySelector(s);
 const store = {
@@ -30,6 +30,7 @@ let view = 'claims';
 let claims = [];
 let own = [];
 let readAt = null;
+let kept = null; // the last live list and when it came
 let failed = false;
 let turn = 0;
 let timer;
@@ -82,16 +83,17 @@ function sample() {
 
 const clean = v => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim() : '');
 
-// The service writes its dates in UTC, with a space where the standard has a T.
+// A date comes with a T or a space before the time, and is read as UTC.
 function when(v) {
   const m = /^(\d{4}-\d\d-\d\d)(?:[ T](\d\d:\d\d)(:\d\d)?)?/.exec(clean(v));
   return m ? Date.parse(`${m[1]}T${m[2] || '00:00'}${m[3] || ':00'}Z`) : 0;
 }
 
+// Its documentation names victim, group, attackdate and country. The other three are used when a record has them.
 function fromLive(x) {
-  const group = clean(x.group || x.group_name) || 'unnamed group';
-  const victim = clean(x.victim || x.post_title || x.website) || 'unnamed victim';
-  const ts = when(x.discovered || x.published || x.attackdate);
+  const group = clean(x.group) || 'unnamed group';
+  const victim = clean(x.victim) || 'unnamed victim';
+  const ts = when(x.discovered || x.attackdate);
   const code = clean(x.country).toUpperCase();
   const sector = clean(x.activity);
   return {
@@ -103,14 +105,14 @@ function fromLive(x) {
 }
 
 async function askLive() {
-  for (const url of LIVE) {
-    try {
-      const res = await fetch(url);
-      const list = res.ok ? await res.json() : null;
-      if (Array.isArray(list) && list.length) return list.map(fromLive).sort((a, b) => b.ts - a.ts);
-    } catch { /* the next address is tried */ }
-  }
-  return null;
+  if (kept && Date.now() - kept.at < EVERY / 2) return kept.list;
+  try {
+    const res = await fetch(LIVE);
+    const list = res.ok ? await res.json() : null;
+    if (!Array.isArray(list) || !list.length) return null;
+    kept = { at: Date.now(), list: list.map(fromLive).sort((a, b) => b.ts - a.ts) };
+    return kept.list;
+  } catch { return null; }
 }
 
 async function read() {
@@ -125,7 +127,7 @@ async function read() {
     if (mine !== turn) return;
     failed = !list;
     const same = list && list.length === claims.length && list.every((c, i) => c.id === claims[i].id);
-    if (list) readAt = Date.now();
+    if (list) readAt = kept.at;
     if (same || (failed && claims.length)) { tell(); return; }
     if (list) claims = list;
   }
@@ -136,8 +138,8 @@ async function read() {
 
 function tell() {
   const t = readAt && F_TIME.format(readAt);
-  $('#state').textContent = mode === 'sample' ? 'A made up sample. No such group or organisation exists.'
-    : !failed ? `Read from ransomware.live at ${t} UTC, and again every five minutes.`
+  $('#state').textContent = mode === 'sample' ? 'A made-up sample. No such group or organisation exists.'
+    : !failed ? `Read from ransomware.live at ${t} UTC, and again every half hour.`
     : claims.length ? `ransomware.live did not answer. This is the list of ${t} UTC.`
     : 'ransomware.live did not answer.';
 }
@@ -224,6 +226,7 @@ function list(items) {
 }
 
 const part = (id, ...kids) => el('section', { class: 'part', id }, kids);
+const link = (text, href) => el('a', { href, rel: 'noopener' }, text);
 const empty = (...kids) => el('div', { class: 'empty' }, kids);
 
 function nothing() {
@@ -252,7 +255,7 @@ const VIEWS = {
     const sectors = new Map();
     recent.forEach(c => { const s = c.sector || 'Sector not given'; sectors.set(s, [...(sectors.get(s) || []), c]); });
     const title = `Briefing of ${F_FULL.format(Date.now())}`;
-    const sum = `${many(recent.length, 'claim', 'claims')} in the last 24 hours, ${gulf} about the Gulf.${mode === 'sample' ? ' Made up sample.' : ''}`;
+    const sum = `${many(recent.length, 'claim', 'claims')} in the last 24 hours, ${gulf} about the Gulf. ${mode === 'sample' ? 'Made-up sample.' : 'Source: ransomware.live.'}`;
     const line = c => `${c.group} claims ${c.victim}${c.country ? `, ${country(c.country)}` : ''}`;
     const md = [`# KWTWatch: ${title}`, '', sum, ...[...sectors].flatMap(([s, cs]) => ['', `## ${s}`, '', ...cs.map(c => `- ${stamp(c.ts)} UTC: ${line(c)}`)]), ''].join('\n');
     const copy = async e => {
@@ -326,7 +329,7 @@ const VIEWS = {
   groups() {
     return [
       part(null, head('Named in reports on the Gulf', GROUPS.filter(g => g.gulf).length),
-        el('p', { class: 'note' }, 'What one public report says of each group in this region, and who said it. An attribution is the judgement of the report.'), directory(GROUPS.filter(g => g.gulf), 'In the Gulf')),
+        el('p', { class: 'note' }, 'What public reports say of each group in this region. Names, statements and techniques are those of the pages linked in the row, and so is every attribution or count.'), directory(GROUPS.filter(g => g.gulf), 'In the Gulf')),
       part(null, head('Other names in the lists', GROUPS.filter(g => !g.gulf).length),
         el('p', { class: 'note' }, 'This directory holds no source that ties them to a victim in the Gulf. That does not mean they stay away from it.'), directory(GROUPS.filter(g => !g.gulf))),
     ];
@@ -334,25 +337,25 @@ const VIEWS = {
 
   techniques() {
     return [part(null, head('Techniques of these groups', TECHNIQUES.length),
-      el('p', { class: 'note' }, 'The techniques that public reports name most for the groups in the directory, with their numbers in MITRE ATT&CK. A place to start a hunt, not a full profile.'),
+      el('p', { class: 'note' }, 'A few techniques of each group in the directory, with their numbers in MITRE ATT&CK version 20. A technique that serves several tactics stands under the first of them. A place to start a hunt, not a full profile.'),
       el('div', { class: 'scroll', tabindex: '0', role: 'region', 'aria-label': 'Techniques' }, el('table', null,
         el('thead', null, el('tr', null, el('th', { scope: 'col' }, 'Tactic'), el('th', { scope: 'col' }, 'Technique'), el('th', { scope: 'col' }, 'Groups'))),
         el('tbody', null, TECHNIQUES.map(([tactic, id, name], i) => {
           const by = GROUPS.filter(g => g.uses.includes(id)).map(g => g.name), first = !i || TECHNIQUES[i - 1][0] !== tactic;
-          return el('tr', null, first && el('td', { rowspan: String(TECHNIQUES.filter(t => t[0] === tactic).length) }, tactic), el('th', { scope: 'row' }, name, el('span', { class: 'sub' }, id)), el('td', null, by.join(', ')));
+          return el('tr', null, first && el('td', { rowspan: String(TECHNIQUES.filter(t => t[0] === tactic).length) }, tactic), el('th', { scope: 'row' }, name, el('span', { class: 'sub' }, link(id, `https://attack.mitre.org/techniques/${id}/`))), el('td', null, by.join(', ')));
         })))))];
   },
 
   vulnerabilities() {
     const title = 'New vulnerabilities';
-    const about = el('p', { class: 'note' }, 'The page asks the National Vulnerability Database for 50 entries published in the last seven days and shows the ones scored 7 or higher.');
+    const about = el('p', { class: 'note' }, 'The page asks the National Vulnerability Database for 50 entries published in the last seven days and shows the ones scored 7 or higher. This product uses the NVD API but is not endorsed or certified by the NVD.');
     const ask = () => { askCves(); draw(); };
     if (!cves && mode === 'live') askCves();
     if (!cves) return [part(null, head(title), about, empty('Nothing has been asked yet.', el('button', { type: 'button', class: 'btn', onclick: ask }, 'Read the list')))];
     if (cves === 'reading') return [part(null, head(title), about, empty('Reading the list.'))];
     if (cves === 'failed') return [part(null, head(title), about, empty('The database did not answer.', el('button', { type: 'button', class: 'btn', onclick: ask }, 'Try again')))];
     return [part(null, head(title, cves.length), about, cves.length ? el('ul', { class: 'cves' }, cves.map(c => el('li', null,
-      el('h3', null, el('a', { href: `https://nvd.nist.gov/vuln/detail/${encodeURIComponent(c.id)}`, rel: 'noopener' }, c.id), el('span', null, `score ${c.score}`)),
+      el('h3', null, link(c.id, `https://nvd.nist.gov/vuln/detail/${encodeURIComponent(c.id)}`), el('span', null, `score ${c.score}`)),
       el('p', null, `${c.ts ? `Published on ${F_LONG.format(c.ts)}.` : ''}${c.makers.length ? ` Names ${c.makers.join(' and ')}.` : ''}`),
       el('p', null, c.text)))) : empty('None of the 50 has a score of 7 or higher.'))];
   },
@@ -369,15 +372,16 @@ function directory(groups, title = 'What is published') {
     el('thead', null, el('tr', null, el('th', { class: 'c-name', scope: 'col' }, 'Group'), el('th', { class: 'c-kind', scope: 'col' }, 'Kind'), el('th', { scope: 'col' }, title), el('th', { class: 'c-uses', scope: 'col' }, 'Techniques'))),
     el('tbody', null, groups.map(g => el('tr', null,
       el('th', { scope: 'row' }, g.name, g.aliases.length ? el('span', { class: 'sub' }, g.aliases.join(', ')) : null),
-      el('td', null, g.kind, g.from ? el('span', { class: 'sub' }, g.from.startsWith('an ') ? g.from : `attributed to ${g.from}`) : null),
-      el('td', null, g.known, el('span', { class: 'sub' }, g.source)),
-      el('td', null, el('span', { class: 'ids' }, g.uses.map(u => el('span', { title: TECHNIQUES.find(t => t[1] === u)[2] }, u))))))));
+      el('td', null, g.kind, g.from ? el('span', { class: 'sub' }, /^an? /.test(g.from) ? g.from : `attributed to ${g.from}`) : null),
+      el('td', null, g.known, g.sources.map(([by, date, name, url]) => el('span', { class: 'sub' }, `${by}, ${date}: `, link(name, url)))),
+      el('td', null, el('span', { class: 'ids' }, g.uses.map(u => el('span', { title: TECHNIQUES.find(t => t[1] === u)[2] }, u))),
+        el('span', { class: 'sub' }, Array.isArray(g.listed) ? link(...g.listed) : link(`MITRE ATT&CK, ${g.listed}`, `https://attack.mitre.org/groups/${g.listed}/`)))))));
 }
 
 function found(q) {
   const has = s => s.toLowerCase().includes(q);
   const cs = claims.filter(c => has(`${c.victim} ${c.text} ${c.group} ${c.sector} ${country(c.country)}`));
-  const gs = GROUPS.filter(g => has(`${g.name} ${g.aliases.join(' ')} ${g.kind} ${g.from || ''} ${g.known} ${g.source} ${g.uses.join(' ')}`));
+  const gs = GROUPS.filter(g => has(`${g.name} ${g.aliases.join(' ')} ${g.kind} ${g.from || ''} ${g.known} ${g.sources.map(s => s.slice(0, 3).join(' ')).join(' ')} ${g.uses.join(' ')}`));
   return [
     part(null, head('Claims', cs.length), cs.length ? list(cs) : empty('No claim has these words.')),
     part(null, head('Groups', gs.length), gs.length ? directory(gs) : empty('No group has these words.')),

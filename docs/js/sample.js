@@ -1,5 +1,6 @@
 // The sample that opens with the page. Every group and organisation in it is invented, every address and
 // name comes from the ranges kept for examples, and the dates count back from the moment the page is opened.
+// The three hashes are the SHA-256 of the words "KWTWatch sample 1", 2 and 3. The four CVE numbers are real ones.
 // Columns: hours ago, group, organisation, country, sector, what the claim says.
 const SAMPLE = [
   [2, 'Group A', 'bank.example', 'KW', 'Banking', 'Says it holds contracts and letters. Entry was through CVE-2023-34362, and the files went to 192.0.2.24.'],
