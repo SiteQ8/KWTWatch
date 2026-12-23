@@ -208,7 +208,7 @@ function head(title, n, ...right) {
 
 function row(c) {
   const on = saved.has(c.id);
-  return el('tr', null,
+  return el('tr', c.own ? { class: 'own-name' } : null,
     el('td', { class: 'date' }, stamp(c.ts)),
     el('td', { class: 'group' }, c.group),
     el('td', { class: 'claim' }, el('span', { class: 'who' }, c.victim), c.text ? el('span', { class: 'says' }, c.text) : null),
@@ -244,7 +244,7 @@ const VIEWS = {
     const dated = claims.filter(c => c.ts), oldest = dated.length ? dated[dated.length - 1].ts : 0;
     const day = near.filter(c => c.ts > Date.now() - DAY).length;
     return [
-      part('gulf', head('The Gulf', near.length), el('p', { class: 'note' }, `${many(day, 'of these is', 'of these are')} from the last 24 hours. The whole list has ${many(claims.length, 'claim', 'claims')}${oldest ? ` and goes back to ${F_LONG.format(oldest)}` : ''}.`),
+      part('gulf', head(own.length ? 'The Gulf, and names of your own' : 'The Gulf', near.length), el('p', { class: 'note' }, `${many(day, 'of these is', 'of these are')} from the last 24 hours. The whole list has ${many(claims.length, 'claim', 'claims')}${oldest ? ` and goes back to ${F_LONG.format(oldest)}` : ''}.`),
         near.length ? list(near) : empty('Nothing about the Gulf in the list at the moment.')),
       part('elsewhere', head('Elsewhere', far.length), far.length ? list(far) : empty('Nothing.')),
     ];
@@ -252,11 +252,11 @@ const VIEWS = {
 
   briefing() {
     if (!claims.length) return [nothing()];
-    const recent = claims.filter(c => c.ts > Date.now() - DAY), gulf = recent.filter(c => c.gulf || c.own).length;
+    const recent = claims.filter(c => c.ts > Date.now() - DAY), gulf = recent.filter(c => c.gulf).length, mine = recent.filter(c => c.own && !c.gulf).length;
     const sectors = new Map();
     recent.forEach(c => { const s = c.sector || 'Sector not given'; sectors.set(s, [...(sectors.get(s) || []), c]); });
     const title = `Briefing of ${F_FULL.format(Date.now())}`;
-    const sum = `${many(recent.length, 'claim', 'claims')} in the last 24 hours, ${gulf} about the Gulf. ${mode === 'sample' ? 'Made-up sample.' : 'Source: ransomware.live.'}`;
+    const sum = `${many(recent.length, 'claim', 'claims')} in the last 24 hours, ${gulf} about the Gulf${mine ? ` and ${mine} more with a name of your own` : ''}. ${mode === 'sample' ? 'Made-up sample.' : 'Source: ransomware.live.'}`;
     const line = c => `${c.group} claims ${c.victim}${c.country ? `, ${country(c.country)}` : ''}`;
     const md = [`# KWTWatch: ${title}`, '', sum, ...[...sectors].flatMap(([s, cs]) => ['', `## ${s}`, '', ...cs.map(c => `- ${stamp(c.ts)} UTC: ${line(c)}`)]), ''].join('\n');
     const copy = async e => {
@@ -293,7 +293,7 @@ const VIEWS = {
     if (!claims.length) return [nothing()];
     const today = Math.floor(Date.now() / DAY);
     const days = Array.from({ length: 30 }, (_, i) => ({ ts: (today - 29 + i) * DAY, gulf: 0, other: 0 }));
-    claims.forEach(c => { const d = c.ts && days[29 - (today - Math.floor(c.ts / DAY))]; if (d) d[c.gulf || c.own ? 'gulf' : 'other']++; });
+    claims.forEach(c => { const d = c.ts && days[29 - (today - Math.floor(c.ts / DAY))]; if (d) d[c.gulf ? 'gulf' : 'other']++; });
     const top = Math.max(2, ...days.map(d => d.gulf + d.other)), high = top + (top % 2);
     const say = d => `${F_LONG.format(d.ts)}: ${many(d.gulf + d.other, 'claim', 'claims')}, ${d.gulf} about the Gulf.`;
     const readout = el('p', { class: 'read' }, say(days[29]));
