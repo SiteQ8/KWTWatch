@@ -3,7 +3,7 @@
 // The three hashes are the SHA-256 of the words "KWTWatch sample 1", 2 and 3. The four CVE numbers are real ones.
 // Columns: hours ago, group, organisation, country, sector, what the claim says.
 const SAMPLE = [
-  [2, 'Group A', 'bank.example', 'KW', 'Banking', 'Says it holds contracts and letters. Entry was through CVE-2023-34362, and the files went to 192.0.2.24.'],
+  [2, 'Group A', 'furniture.example', 'KW', 'Retail', 'Says it holds contracts and letters. Entry was through CVE-2023-34362, and the files went to 192.0.2.24.'],
   [5, 'Group C', 'clinic.example', 'SA', 'Healthcare', 'Gives nine days to answer. The first stage came from update.files.example.'],
   [8, 'Group B', 'steelworks.example', 'DE', 'Industry', 'Claims 120 GB of drawings and orders.'],
   [11, 'Group A', 'port.example', 'AE', 'Transport', 'Publishes three screenshots of a scheduling system.'],

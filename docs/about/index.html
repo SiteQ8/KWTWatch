@@ -1,82 +1,49 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<!-- head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<title>About KWTWatch</title>
-<meta name="description" content="KWTWatch is a page that reads what ransomware groups claim, puts the Gulf first and keeps a directory of groups with what public reports say about each one.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>KWTWatch | Ransomware claims, with the Gulf first</title>
+<meta name="description" content="What ransomware groups claim about their victims, with the Gulf first. Open it when you hear that a gang has named someone you know, and read it as a claim.">
 <meta name="author" content="Ali AlEnezi">
 <link rel="canonical" href="https://siteq8.github.io/KWTWatch/about/">
-<link rel="alternate" hreflang="en" href="https://siteq8.github.io/KWTWatch/about/">
 <link rel="alternate" hreflang="ar" href="https://siteq8.github.io/KWTWatch/about/ar/">
+<link rel="alternate" hreflang="en" href="https://siteq8.github.io/KWTWatch/about/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="About KWTWatch">
-<meta property="og:description" content="KWTWatch is a page that reads what ransomware groups claim, puts the Gulf first and keeps a directory of groups with what public reports say about each one.">
+<meta property="og:title" content="KWTWatch | Ransomware claims, with the Gulf first">
+<meta property="og:description" content="What ransomware groups claim about their victims, with the Gulf first. Open it when you hear that a gang has named someone you know, and read it as a claim.">
 <meta property="og:url" content="https://siteq8.github.io/KWTWatch/about/">
-<meta property="og:image" content="https://siteq8.github.io/KWTWatch/about/share.jpg">
+<meta property="og:image" content="https://siteq8.github.io/KWTWatch/about/share-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d2126">
 <link rel="icon" type="image/svg+xml" href="mark.svg">
-<link rel="stylesheet" href="about.css">
+<link rel="stylesheet" href="page.css">
+<script src="film.js" defer></script>
+<!-- /head -->
 </head>
-<body>
-<a class="skip" href="#main">Skip to the content</a>
-<header class="top">
-  <div class="wrap">
-    <a class="mark" href="../"><img src="mark.svg" width="44" height="44" alt=""><span>KWTWatch</span></a>
-    <div class="ends">
-      <a class="lang" href="ar/" lang="ar" hreflang="ar">العربية</a>
-      <a class="open" href="../">Open the tool</a>
-    </div>
-  </div>
-</header>
-<main id="main">
-  <section class="head">
-    <div class="wrap">
-      <div class="say">
-        <h1>About <span class="name">KWTWatch</span></h1>
-        <p class="lead">KWTWatch is a page that reads what ransomware groups claim, puts the Gulf first and keeps a directory of groups with what public reports say about each one.</p>
-        <p class="lead">Its information is used to update Ali AlEnezi’s textbook, Cybersecurity in the Gulf.</p>
-        <p class="actions"><a class="btn" href="https://cyberingulf.3li.info/">The book’s website</a> <a class="textlink" href="https://gulfcyber.3li.info/">His Arabic reference book</a></p>
-      </div>
-      <div class="stage">
-        <a class="screen" href="../" tabindex="-1" aria-hidden="true"><img src="shot-en.webp" width="1200" height="750" alt=""></a>
-        <a class="books" href="https://cyberingulf.3li.info/"><img src="books-en.webp" width="800" height="674" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
-      </div>
-    </div>
-  </section>
-  <section class="who" aria-labelledby="author">
-    <div class="wrap">
-      <div class="who-head">
-        <img class="who-face" src="author.webp" width="440" height="440" alt="Ali AlEnezi" loading="lazy">
-        <h2 id="author">Ali AlEnezi</h2>
-        <p>Senior security architect in Kuwait</p>
-        <p><a href="https://3li.info" rel="author" dir="ltr">3li.info</a></p>
-      </div>
-      <dl class="who-facts"><div><dt>Security architecture</dt><dd>Leads security architecture at one of the largest financial institutions in Kuwait.</dd></div><div><dt>Committees</dt><dd>Chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.</dd></div><div><dt>Board</dt><dd>A former board member of one of the largest information technology companies in Kuwait.</dd></div><div><dt>Education</dt><dd>Two master’s degrees from Kuwait University, in information technology and in library and information science.</dd></div><div><dt>Research</dt><dd><a href="https://www.researchgate.net/publication/384449388">Published papers on applying security controls in Kuwait.</a></dd></div><div><dt>Tools</dt><dd><a href="https://github.com/SiteQ8">Cybersecurity tools for the Arabian Gulf, with their code on GitHub.</a></dd></div></dl>
-    </div>
-  </section>
-  <section class="adds" aria-labelledby="adds">
-    <div class="wrap">
-      <div class="adds-head"><h2 id="adds">What the tool adds to the book</h2><p>Every line in the directory of groups carries its source and date. A new report about a group active in the Gulf changes the line, and with it what the chapter says about that group.</p></div>
-      <div class="flow">
-      <p class="flow-h"><a href="https://cyberingulf.3li.info/">Cybersecurity in the Gulf</a></p>
-      <ul class="flow-adds"><li>A directory of 28 groups, with a source, a date and a link for every statement</li><li>How to read a claim on a leak site before anyone has confirmed it</li><li>An exercise in which the student writes the morning briefing from the claims of the last 24 hours</li></ul>
-      <svg class="flow-lines" viewBox="0 0 100 23" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 3.83C48 3.83 52 1.5 100 1.5"/><path d="M0 11.50C48 11.50 52 18.5 100 18.5"/><path d="M0 19.17C48 19.17 52 18.5 100 18.5"/></svg>
-      <ol class="flow-toc n23"><li><span class="n">1</span> <span class="t">The Gulf as a Cyber Theatre</span></li><li class="on"><span class="n">2</span> <span class="t">Threat Actors and Landmark Incidents</span><ul class="own"><li>A directory of 28 groups, with a source, a date and a link for every statement</li></ul></li><li><span class="n">3</span> <span class="t">National Cybersecurity Governance</span></li><li><span class="n">4</span> <span class="t">Laws, Regulations, and Standards</span></li><li><span class="n">5</span> <span class="t">Principles of Security Engineering and Risk</span></li><li><span class="n">6</span> <span class="t">Identity, Access and National Digital Identity</span></li><li><span class="n">7</span> <span class="t">Cryptography and Trust Infrastructure</span></li><li><span class="n">8</span> <span class="t">Network and Cloud Security, Residency and Sovereignty</span></li><li><span class="n">9</span> <span class="t">Application Security and Open Banking</span></li><li><span class="n">10</span> <span class="t">Data Protection and Privacy Engineering</span></li><li><span class="n">11</span> <span class="t">Security Architecture in Practice</span></li><li><span class="n">12</span> <span class="t">Zero Trust Architecture</span></li><li><span class="n">13</span> <span class="t">Post Quantum Migration</span></li><li><span class="n">14</span> <span class="t">Critical Infrastructure and Operational Technology</span></li><li><span class="n">15</span> <span class="t">Telecommunications and Digital Infrastructure</span></li><li><span class="n">16</span> <span class="t">Healthcare Security</span></li><li><span class="n">17</span> <span class="t">Financial Services Security</span></li><li><span class="n">18</span> <span class="t">Government, Smart Cities and Digital Services</span></li><li class="on"><span class="n">19</span> <span class="t">Security Operations, Threat Intelligence and Incident Response</span><ul class="own"><li>How to read a claim on a leak site before anyone has confirmed it</li><li>An exercise in which the student writes the morning briefing from the claims of the last 24 hours</li></ul></li><li><span class="n">20</span> <span class="t">Offensive Security and Assurance</span></li><li><span class="n">21</span> <span class="t">People, Culture and Workforce</span></li><li><span class="n">22</span> <span class="t">Emerging Technologies</span></li><li><span class="n">23</span> <span class="t">Cyber Resilience and National Strategy</span></li></ol>
-    </div>
-    </div>
-  </section>
+<body class="f-case">
+<a class="skip" href="#claim">Skip to the claim</a>
+<header class="bar"><div class="wrap"><a class="who" href="https://github.3li.info/">Tools by Ali AlEnezi</a><nav><a class="code" href="https://github.com/SiteQ8/KWTWatch">Code</a><a href="ar/" lang="ar" hreflang="ar">العربية</a><a class="go" href="../">Open KWTWatch</a></nav></div></header>
+<main class="wrap">
+<header class="top"><h1 dir="ltr">KWTWatch</h1><p class="ask">What ransomware groups say about their victims, with the Gulf first. Until somebody else confirms it, it is only their word.</p></header>
+<figure class="film"><video src="flow.mp4" poster="flow.jpg" data-phone="flow-phone" width="1600" height="1056" loop muted playsinline preload="metadata" aria-label="Ten seconds of KWTWatch: the name of a supplier is typed, the claim about it moves into the first list with its name underlined, and the briefing of the last 24 hours is copied"></video><button type="button" hidden></button><figcaption>The name of a supplier goes in and the claim about it joins the first list. Then the last 24 hours are copied for the morning meeting. Groups, organisations and dates are invented.</figcaption></figure>
+<section class="s" id="claim">
+  <h2>One claim, what they say and what we know</h2><p class="in">An invented group has put the name of an invented company on its site. This is what it wrote, and beside each word is what a reader can know about it.</p>
+  <div class="vs"><div class="hd"><p>What the group says</p><p>What we know</p></div><div><p class="w"><bdi dir="ltr">steelworks.example</bdi></p><p class="k">The name as the group typed it. Another company in another country may carry the same one.</p></div><div><p class="w"><bdi dir="ltr">120 GB</bdi></p><p class="k">Its own figure. Nobody else has measured what left the network.</p></div><div><p class="w"><bdi dir="ltr">drawings and orders</bdi></p><p class="k">It may be true. It may also be old, or come from an earlier theft.</p></div></div>
+  <div class="sure"><h3>What is certain</h3><p>Group B put this name on its site, and the list found it there on 21 December at 22:10 UTC. Nobody has confirmed it so far.</p></div>
+</section>
+<section class="s before"><h2>Before you name anybody</h2><ul class="rows"><li>Write “claims”, not “hacked”. The first is true even when the group is lying.</li><li>Ask the organisation, or look for a statement of its own. Do not download the published files to check.</li><li>Look for your suppliers in the list. One that has been named concerns you before the news is confirmed.</li><li>Tell only those who need to know, and give the time of the claim and its source.</li></ul>
+  <div class="side"><div class="term"><pre tabindex="0">## Industry
+
+- 21 Dec, 22:10 UTC: Group B <b>claims</b>
+  steelworks.example, Germany</pre></div><p>This line is from the briefing that the page copies for you. Keep the word “claims” when you pass it on.</p></div></section>
+<section class="s"><h2>When a claim goes to the first list</h2><p class="in">Claims about the six Gulf states come first. The page knows them by the country of the victim or by the text of the claim, and adds any name that you type, such as your company and its suppliers.</p><div class="x55d394"><div class="scroll"><table class="tab stack first"><thead><tr><th scope="col">Text of the claim</th><th scope="col">Country of the victim</th><th scope="col">First list</th><th scope="col">Reason</th></tr></thead><tbody><tr><th scope="row"><bdi dir="ltr">Two offices in Oman.</bdi></th><td data-h="Country of the victim"><span class="soft">Not given</span></td><td data-h="First list"><span class="yes">Yes</span></td><td data-h="Reason">The text names Oman.</td></tr><tr><th scope="row"><bdi dir="ltr">Two offices in Romania.</bdi></th><td data-h="Country of the victim"><span class="soft">Not given</span></td><td data-h="First list"><span class="no">No</span></td><td data-h="Reason">Only whole words count, and here Oman is part of another word.</td></tr><tr><th scope="row"><bdi dir="ltr">Clients all over the GCC.</bdi></th><td data-h="Country of the victim">France</td><td data-h="First list"><span class="yes">Yes</span></td><td data-h="Reason">The text names the GCC.</td></tr><tr><th scope="row"><span class="x889b86">No text</span></th><td data-h="Country of the victim">Kuwait</td><td data-h="First list"><span class="yes">Yes</span></td><td data-h="Reason">The country is one of the six.</td></tr><tr><th scope="row"><bdi dir="ltr">Claims 120 GB of drawings and orders.</bdi></th><td data-h="Country of the victim">Germany</td><td data-h="First list"><span class="yes">Yes</span></td><td data-h="Reason">You typed steelworks among your own names.</td></tr></tbody></table></div></div></section>
+<section class="s halves"><div><h2>Who is behind the claim</h2><p>The page keeps a directory of 28 groups. Public reports have named 22 of them in the Gulf. Every statement has its report beside it, with a date and a link. Nothing goes in without a source, and neither does the name of a private victim.</p></div><div><h2>Start with the sample, then press Live</h2><p>The page opens with an invented sample, so that you can look around. Press Live and your browser asks <a href="https://www.ransomware.live">ransomware.live</a> for the latest claims, then again every half hour. There is nothing to install and no account.</p><p><a class="btn" href="../">Open KWTWatch</a></p></div></section>
+<section class="s"><h2>What it does not do</h2><ul class="cols2"><li>It does not check the claims. It repeats what was published and says by whom and when.</li><li>ransomware.live gives its latest claims only, so the chart of the last 30 days begins empty.</li><li>A domain found in the text of a claim is often the victim’s own. Look before you block it.</li><li>The free service of ransomware.live is for personal and non-commercial use.</li><li>The claims you save and the names you type stay in the browser, where anyone who uses it can read them.</li></ul></section>
+<section class="s two"><h2>In my textbook</h2><p>My textbook, <a href="https://cyberingulf.3li.info/">Cybersecurity in the Gulf</a>, takes three things from this tool: the directory of groups for chapter 2, how to read a claim before anyone has confirmed it for chapter 19, and an exercise there in which the student writes the morning briefing.</p></section>
 </main>
-<footer class="foot">
-  <div class="wrap">
-    <div><h2>Disclaimer</h2><p>KWTWatch is independent work by Ali AlEnezi and speaks for no organisation. It opens with a made-up sample until you ask for the live list. That list is what the criminals say about themselves and nobody here has checked it, so do not publish the name of a victim or act on it before another source confirms it.</p></div>
-    <ul>
-      <li><a href="../">Home</a></li>
-      <li><a href="https://github.com/SiteQ8/KWTWatch">Code on GitHub</a></li>
-      <li><a href="https://github.3li.info">All the tools</a></li>
-    </ul>
-  </div>
-</footer>
+<footer class="foot"><div class="wrap"><div><p>KWTWatch is the work of <a href="https://3li.info">Ali AlEnezi</a>, a senior security architect in Kuwait.</p><p>Every group, organisation and date on this page is invented.</p></div><ul><li><a href="https://github.com/SiteQ8/KWTWatch">Code on GitHub</a></li><li><a href="https://github.3li.info/">My other tools</a></li></ul></div></footer>
 </body>
 </html>

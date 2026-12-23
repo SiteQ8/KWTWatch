@@ -1,21 +1,14 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
-    <img src="docs/about/logo.svg" height="84" alt="KWTWatch">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="docs/about/mark.svg" width="36" height="36" alt="" align="center"> KWTWatch
 
-# KWTWatch
+<!-- film -->
+![Ten seconds of KWTWatch: the name of a supplier is typed, the claim about it moves into the first list with its name underlined, and the briefing of the last 24 hours is copied](docs/about/flow.gif)
 
-Ransomware groups name their victims on sites of their own. KWTWatch is a page that reads those claims from [ransomware.live](https://www.ransomware.live), puts the ones about the Gulf first, and keeps a directory of 28 groups with what public reports say about each one and a link to every report.
+What ransomware groups claim about their victims, with the Gulf first. Open it when you hear that a gang has named someone you know, and read it as a claim.
 
-**[Open the page](https://siteq8.github.io/KWTWatch/)**
+**[Open it](https://siteq8.github.io/KWTWatch/)** | [How it works](https://siteq8.github.io/KWTWatch/about/) | [بالعربية](#بالعربية)
+<!-- /film -->
 
-![The claims about the Gulf, in the made-up sample](docs/about/shot-en.webp)
-
-It opens with a made-up sample, in which every group and organisation is invented. Choose **Live** and your browser asks ransomware.live for its latest claims, then again every half hour.
+The groups name their victims on sites of their own, and [ransomware.live](https://www.ransomware.live) collects what they write there. The page opens with a made-up sample, in which every group and organisation is invented. Choose **Live** and your browser asks ransomware.live for its latest claims, then again every half hour. Beside the claims it keeps a directory of 28 groups, with what public reports say about each one and a link to every report.
 
 There is nothing to install and no account. To run your own copy:
 
@@ -39,7 +32,7 @@ python3 -m http.server 8000 --directory docs
 | Vulnerabilities | Of 50 entries that the NVD published in the last seven days, the ones scored 7 or higher |
 | Saved | The claims you kept |
 
-Search looks through claims and groups together. Above the list there is a field for names of your own, such as your organisation and its suppliers. A claim that mentions one of them moves up to the first list.
+Search looks through claims and groups together. Above the list there is a field for names of your own, such as your organisation and its suppliers. A claim that mentions one of them moves up to the first list, and the counts keep it apart from the claims about the Gulf.
 
 ## What counts as the Gulf
 
@@ -51,20 +44,22 @@ The groups are in [`docs/js/actors.js`](docs/js/actors.js). Each entry has the o
 
 ```js
 {
-  name: 'MuddyWater', aliases: ['Static Kitten', 'Seedworm', 'Mercury', 'Mango Sandstorm'], kind: 'Espionage', from: 'Iran', gulf: true,
-  known: 'Government agencies in Kuwait and the UAE.',
+  name: 'Group Z', aliases: ['Another name'],
+  kind: 'Ransomware', gulf: true,
+  known: 'Named a shipping company in Oman.',
   sources: [
-    ['Anomali', '10 February 2021', 'Static Kitten attacking Kuwait, UAE', 'https://www.anomali.com/press/irans-static-kitten-cyberespionage-group-actively-attacking-kuwait-uae'],
+    ['Example Labs', '3 March 2025', 'Group Z in the Gulf',
+     'https://labs.example/group-z'],
   ],
-  uses: ['T1566', 'T1059', 'T1105'], listed: 'G0069',
+  uses: ['T1566', 'T1105'], listed: 'G0000',
 },
 ```
 
-A source is the publisher, the date, the title and the link. `gulf` is true when one of the sources names a target, a victim or a claim in the six Gulf states, and `from` is the attribution of those sources. `listed` is the page that gives the techniques: the number of the group in ATT&CK, or the name and link of an advisory.
+This entry is invented. A source is the publisher, the date, the title and the link. `gulf` is true when one of the sources names a target, a victim or a claim in the six Gulf states, and an entry can have `from`, the attribution of those sources. `listed` is the page that gives the techniques: the number of the group in ATT&CK, or the name and link of an advisory.
 
 The directory was last checked against its sources on 22 December 2026. A statement without a source does not go in, and neither does the name of a private victim.
 
-## Where the data come from
+## Where the data comes from
 
 | Source | What it gives | When it is asked |
 |---|---|---|
@@ -89,46 +84,40 @@ The free service of ransomware.live is for personal and non-commercial use. Its 
 `/` goes to the search. `g` and then a letter opens a view: `f` claims, `b` briefing, `s` sectors, `t` 30 days, `i` indicators, `a` groups, `k` saved.
 
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-KWTWatch is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+My textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/), takes three things from this tool: the directory of groups for chapter 2, how to read a claim before anyone has confirmed it for chapter 19, and an exercise there in which the student writes the morning briefing.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). Every line in the directory of groups carries its source and date. A new report about a group active in the Gulf changes the line, and with it what the chapter says about that group. It adds:
-
-- A directory of 28 groups, with a source, a date and a link for every statement (chapter 2, Threat Actors and Landmark Incidents)
-- How to read a claim on a leak site before anyone has confirmed it (chapter 19, Security Operations, Threat Intelligence and Incident Response)
-- An exercise in which the student writes the morning briefing from the claims of the last 24 hours (chapter 19, Security Operations, Threat Intelligence and Incident Response)
-
-The [About page](https://siteq8.github.io/KWTWatch/about/) shows where each of these lands in the book.
+KWTWatch is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## بالعربية
 
-<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<!-- film-ar -->
+ما تقوله عصابات الفدية عن ضحاياها، والخليج العربي أولا، فافتحها حين تسمع أن عصابة ذكرت جهة تعرفها، واقرأ ما فيها على أنه ادعاء.
 
-صفحة تقرأ ما تعلنه عصابات الفدية عن ضحاياها وتضع ما يخص الخليج العربي في أعلاها، وفيها دليل بالمجموعات وما قالته التقارير المنشورة عن كل منها.
+**[افتحها](https://siteq8.github.io/KWTWatch/)** | [شرحها](https://siteq8.github.io/KWTWatch/about/ar/)
+<!-- /film-ar -->
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+ينتقل من هذه الأداة إلى كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/) دليل المجموعات في الفصل الثاني، وكيف يقرأ الادعاء قبل أن يؤكده أحد في الفصل الرابع عشر، ومعه تمرين يكتب فيه الطالب موجز الصباح.
 
-لكل سطر في دليل المجموعات مصدره وتاريخه، فإذا نشر تقرير جديد عن مجموعة نشطت في الخليج العربي تغير السطر وتغير ما يقوله الفصل عنها.
-
-- دليل يضم 28 مجموعة ولكل معلومة فيه مصدر وتاريخ ورابط إلى التقرير (الفصل 2، التهديدات والمهاجمون)
-- كيف يقرأ ادعاء عصابة الفدية على موقعها قبل أن يؤكده أحد (الفصل 14، مراقبة الأمن والعمليات الأمنية)
-- تمرين يكتب فيه الطالب موجز الصباح من ادعاءات آخر 24 ساعة (الفصل 14، مراقبة الأمن والعمليات الأمنية)
-
-في [صفحة عن الأداة](https://siteq8.github.io/KWTWatch/about/ar/) موضع كل إضافة من فصول الكتاب.
+&rlm;KWTWatch من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 
 </div>
 <!-- /about -->
+
+## Tests
+
+`node --test` runs the page in a pretended document and reads what it writes. It needs Node and nothing else.
 
 ## Licence
 
